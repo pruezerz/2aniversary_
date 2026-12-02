@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="รูปตัวอย่างที่ 2 กระท่อมน้อยท่ามกลางหิมะ">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E5B46"/>
+      <stop offset="65%" stop-color="#4A7D64"/>
+      <stop offset="100%" stop-color="#FDF7EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg2)"/>
+  <!-- Moon & Stars -->
+  <circle cx="475" cy="110" r="36" fill="#F3D999"/>
+  <circle cx="140" cy="95" r="4" fill="#FFFDF8"/><circle cx="230" cy="70" r="3" fill="#FFFDF8"/>
+  <circle cx="340" cy="105" r="4.5" fill="#FFFDF8"/><circle cx="100" cy="175" r="3" fill="#FFFDF8"/>
+  <circle cx="520" cy="195" r="3.5" fill="#FFFDF8"/>
+  <!-- Pine Trees -->
+  <polygon points="105,400 155,260 205,400" fill="#1F4433"/>
+  <polygon points="120,340 155,245 190,340" fill="#2E5B46"/>
+  <polygon points="415,405 465,270 515,405" fill="#1F4433"/>
+  <polygon points="430,345 465,255 500,345" fill="#2E5B46"/>
+  <!-- Snowy Ground -->
+  <path d="M0 415 Q160 385 310 410 T600 400 L600 600 L0 600 Z" fill="#FDF7EE"/>
+  <path d="M0 465 Q200 440 420 470 T600 455 L600 600 L0 600 Z" fill="#F5E9D6"/>
+  <!-- Chimney & Smoke -->
+  <rect x="355" y="185" width="36" height="70" rx="4" fill="#C43B4B"/>
+  <g fill="#FFFDF8" opacity="0.8">
+    <circle cx="375" cy="162" r="12"/><circle cx="390" cy="138" r="15"/><circle cx="408" cy="112" r="18"/>
+  </g>
+  <!-- Cabin Body -->
+  <rect x="180" y="295" width="240" height="145" rx="8" fill="#8C5832"/>
+  <rect x="180" y="340" width="240" height="6" fill="#6B4423"/>
+  <rect x="180" y="385" width="240" height="6" fill="#6B4423"/>
+  <!-- Roof & Snow Cap -->
+  <polygon points="150,305 300,190 450,305" fill="#C43B4B"/>
+  <path d="M145 305 Q175 275 210 260 L300 185 L390 260 Q425 275 455 305 Q435 318 415 304 Q395 292 375 296 L300 220 L225 296 Q205 292 185 304 Q165 318 145 305 Z" fill="#FFFDF8"/>
+  <!-- Door & Glowing Window -->
+  <rect x="275" y="352" width="50" height="88" rx="22" fill="#6B4423"/>
+  <circle cx="313" cy="398" r="4" fill="#D9A243"/>
+  <rect x="206" y="338" width="48" height="48" rx="8" fill="#F3D999" stroke="#6B4423" stroke-width="5"/>
+  <line x1="230" y1="338" x2="230" y2="386" stroke="#6B4423" stroke-width="4"/>
+  <line x1="206" y1="362" x2="254" y2="362" stroke="#6B4423" stroke-width="4"/>
+  <rect x="346" y="338" width="48" height="48" rx="8" fill="#F3D999" stroke="#6B4423" stroke-width="5"/>
+  <line x1="370" y1="338" x2="370" y2="386" stroke="#6B4423" stroke-width="4"/>
+  <line x1="346" y1="362" x2="394" y2="362" stroke="#6B4423" stroke-width="4"/>
+  <!-- Wreath on door -->
+  <circle cx="300" cy="376" r="11" fill="none" stroke="#2E5B46" stroke-width="5"/>
+  <circle cx="300" cy="386" r="3.5" fill="#C43B4B"/>
+  <!-- Corner Badge -->
+  <g transform="translate(22 22)">
+    <rect width="74" height="30" rx="15" fill="#FFFDF8" fill-opacity="0.9" stroke="#E5D1B8"/>
+    <text x="37" y="20" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#7A6358">รูปที่ 2</text>
+  </g>
+</svg>

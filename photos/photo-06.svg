@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="รูปตัวอย่างที่ 6 เค้กวันเกิดธีมคริสต์มาส">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0F2942"/>
+    </linearGradient>
+    <radialGradient id="glow6" cx="50%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FDE047" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg6)"/>
+  <circle cx="300" cy="210" r="210" fill="url(#glow6)"/>
+  <ellipse cx="300" cy="468" rx="190" ry="30" fill="#E2E8F0"/>
+  <rect x="275" y="458" width="50" height="35" fill="#CBD5E1"/>
+  <ellipse cx="300" cy="495" rx="90" ry="16" fill="#F8FAFC"/>
+  <rect x="170" y="340" width="260" height="122" rx="18" fill="#F6DDD8"/>
+  <path d="M170 356 Q198 386 226 356 Q256 386 284 356 Q314 386 342 356 Q370 386 398 356 Q415 372 430 356 L430 335 Q430 318 412 318 L188 318 Q170 318 170 335 Z" fill="#FFFDF8"/>
+  <rect x="218" y="254" width="164" height="72" rx="14" fill="#E11D48"/>
+  <path d="M218 268 Q245 294 272 268 Q300 294 328 268 Q355 294 382 268 L382 246 Q382 232 368 232 L232 232 Q218 232 218 246 Z" fill="#FFFDF8"/>
+  <circle cx="248" cy="230" r="10" fill="#0F766E"/><circle cx="352" cy="230" r="10" fill="#0F766E"/>
+  <circle cx="275" cy="228" r="9" fill="#E11D48"/><circle cx="325" cy="228" r="9" fill="#E11D48"/>
+  <g fill="#FDE047">
+    <rect x="256" y="182" width="12" height="50" rx="5" fill="#60A5FA"/>
+    <rect x="294" y="174" width="12" height="58" rx="5" fill="#34D399"/>
+    <rect x="332" y="182" width="12" height="50" rx="5" fill="#F472B6"/>
+    <ellipse cx="262" cy="166" rx="8" ry="13"/><ellipse cx="300" cy="158" rx="9" ry="14"/><ellipse cx="338" cy="166" rx="8" ry="13"/>
+  </g>
+  <g fill="#F8FAFC" opacity="0.85">
+    <circle cx="110" cy="130" r="3"/><circle cx="485" cy="120" r="3.5"/><circle cx="150" cy="240" r="2.5"/><circle cx="465" cy="255" r="2.5"/>
+  </g>
+  <g transform="translate(22 22)">
+    <rect width="74" height="30" rx="15" fill="#FFFDF8" fill-opacity="0.9"/>
+    <text x="37" y="20" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#242236">รูปที่ 6</text>
+  </g>
+</svg>

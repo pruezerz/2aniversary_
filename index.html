@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 2 Aniversary • ของขวัญคริสต์มาสใต้แสงเหนือ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308101B'/%3E%3Cpolygon points='32,9 15,37 24,37 13,52 51,52 40,37 49,37' fill='%233E9C8C'/%3E%3Ccircle cx='32' cy='10' r='3.5' fill='%23E8CE94'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mali:wght@500;600&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ท้องฟ้าแสงเหนือแบบนอร์ดิก (curtain + grain) -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-curtain aurora-curtain--1"></div>
+    <div class="aurora-curtain aurora-curtain--2"></div>
+    <div class="aurora-stars"></div>
+    <div class="aurora-grain"></div>
+  </div>
+
+  <!-- หิมะตกเบาๆ และพลุกระดาษตอนเปิดกล่องของขวัญ -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- หน้าแรก: กล่องของขวัญคริสต์มาสวางเรียบง่ายกลางท้องฟ้ายามค่ำคืน -->
+  <section id="gift-intro" class="gift-intro" aria-label="เปิดกล่องของขวัญวันครบรอบ">
+    <div class="intro-stage">
+      <div class="intro-tag" id="intro-tag">ถึง ตัวเล็ก</div>
+      <h1 class="intro-headline" id="intro-headline">มีของขวัญวันครบรอบมาส่งในคืนแสงเหนือ</h1>
+      <p class="intro-subline" id="intro-subline">ข้างในมีรูปและความทรงจำที่เราเก็บไว้ด้วยกันตลอดมา</p>
+
+      <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="เปิดกล่องของขวัญวันครบรอบ">
+        <span class="gift-glow" aria-hidden="true"></span>
+        <span class="gift-box" aria-hidden="true">
+          <span class="gift-lid">
+            <span class="gift-bow">
+              <span class="bow-loop bow-loop--left"></span>
+              <span class="bow-loop bow-loop--right"></span>
+              <span class="bow-knot"></span>
+            </span>
+            <span class="gift-lid-ribbon"></span>
+          </span>
+          <span class="gift-body">
+            <span class="gift-ribbon-v"></span>
+            <span class="gift-ribbon-h"></span>
+          </span>
+        </span>
+      </button>
+
+      <p class="intro-hint" id="intro-hint">แตะที่กล่องของขวัญเพื่อเปิดดูนะ</p>
+    </div>
+  </section>
+
+  <!-- หน้าหลัก: บอร์ดโพลารอยด์ + การ์ดอวยพรวันครบรอบ -->
+  <div id="main-content" class="main-content is-hidden" aria-hidden="true" tabindex="-1">
+    <!-- สายไฟประดับอุ่นๆ ด้านบน -->
+    <div class="fairy-lights" aria-hidden="true">
+      <svg class="fairy-wire" viewBox="0 0 1200 72" preserveAspectRatio="none">
+        <path d="M0,12 Q100,56 200,18 T400,20 T600,18 T800,22 T1000,18 T1200,14" fill="none" stroke="rgba(232, 224, 210, 0.25)" stroke-width="1.8"/>
+      </svg>
+      <div class="bulb-row">
+        <span class="bulb bulb--gold"></span>
+        <span class="bulb bulb--sage"></span>
+        <span class="bulb bulb--gold"></span>
+        <span class="bulb bulb--rose"></span>
+        <span class="bulb bulb--gold"></span>
+        <span class="bulb bulb--sage"></span>
+        <span class="bulb bulb--gold"></span>
+        <span class="bulb bulb--rose"></span>
+        <span class="bulb bulb--gold"></span>
+        <span class="bulb bulb--sage"></span>
+        <span class="bulb bulb--gold"></span>
+        <span class="bulb bulb--gold"></span>
+      </div>
+    </div>
+
+    <header class="hero">
+      <p class="hero-badge" id="hero-badge">บันทึกความทรงจำ · คืนคริสต์มาสใต้แสงเหนือ</p>
+      <h1 class="hero-title" id="hero-title">ความทรงจeของเราสองคน</h1>
+      <p class="hero-subtitle" id="hero-subtitle">ทุกช่วงเวลาที่มีเธออยู่ข้างๆ คือของขวัญที่ดีที่สุดในทุกๆปี</p>
+      <p class="hero-instruction" id="hero-instruction">แตะที่รูปเพื่อพลิกอ่านข้อความด้านหลัง · กดแว่นขยายเพื่อดูรูปเต็มจอ</p>
+    </header>
+
+    <main>
+      <section class="board-section" aria-label="บอร์ดรูปความทรงจำโพลารอยด์">
+        <div id="polaroid-board" class="polaroid-board"></div>
+      </section>
+
+      <section class="letter-section" aria-label="การ์ดอวยพรวันครบรอบ">
+        <article id="letter-card" class="letter-card">
+          <div class="letter-decor-top" aria-hidden="true">
+            <svg width="56" height="30" viewBox="0 0 64 36" fill="none">
+              <path d="M32 20 C22 10, 8 12, 6 22 C14 26, 24 25, 32 20 Z" fill="#2A5B4E"/>
+              <path d="M32 20 C42 10, 56 12, 58 22 C50 26, 40 25, 32 20 Z" fill="#3E7A69"/>
+              <circle cx="32" cy="20" r="4" fill="#9E333E"/>
+              <circle cx="27" cy="23.5" r="3" fill="#B64954"/>
+              <circle cx="37" cy="23.5" r="3" fill="#9E333E"/>
+            </svg>
+          </div>
+
+          <p class="letter-badge" id="letter-badge">จดหมายจากคืนคริสต์มาส</p>
+          <h2 class="letter-heading" id="letter-heading">สุขสันต์วันครบรอบจร้า</h2>
+          <p class="letter-greeting" id="letter-greeting">ถึง คนอ้วน,</p>
+          <div id="letter-paragraphs" class="letter-paragraphs"></div>
+
+          <div class="letter-signoff">
+            <p class="letter-closing" id="letter-closing">รักและเอ็นดูเธอที่สุดเลย</p>
+            <p class="letter-signature" id="letter-signature">จาก เค้าเอง</p>
+          </div>
+
+          <p class="letter-ps" id="letter-ps"></p>
+
+          <div class="wax-seal" aria-hidden="true">
+            <svg width="54" height="54" viewBox="0 0 56 56" fill="none">
+              <path d="M28 4 C35 4 41 7 46 11 C50 16 52 22 52 29 C51 36 48 42 43 46 C38 50 32 52 25 51 C18 50 12 47 8 41 C4 35 4 28 5 21 C7 14 12 9 18 6 C21 5 25 4 28 4 Z" fill="#9E333E"/>
+              <circle cx="28" cy="28" r="18" stroke="#E8CE94" stroke-opacity="0.45" stroke-width="1.2"/>
+              <path d="M28 20 C28 16, 22 14, 20 18 C18 22, 28 29, 28 29 C28 29, 38 22, 36 18 C34 14, 28 16, 28 20 Z" fill="#FAF5EB" transform="translate(0 6)"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- ปุ่มเซอร์ไพรส์ท้ายจดหมายสำหรับเปิดหน้า 3D ASCII -->
+        <div class="finale-cta-wrap">
+          <p class="finale-cta-sub" id="finale-cta-sub">ยังมีอะไรที่อยากให้ดูอีก ที่หน้าสุดท้าย</p>
+          <button id="open-finale-btn" class="open-finale-btn" type="button">
+            <span id="open-finale-label">เปิดเซอร์ไพรส์สุดท้ายใต้แสงเหนือ</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footer-note">เขียนนานมากกก</p>
+      <button id="replay-gift-btn" class="replay-gift-btn" type="button">ห่อกล่องของขวัญเปิดใหม่อีกรอบ</button>
+    </footer>
+  </div>
+
+  <!-- หน้าต่างซูมดูรูปเต็มจอ -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button id="lightbox-close" class="lightbox-btn lightbox-close" type="button" aria-label="ปิดรูปขยาย">✕</button>
+      <button id="lightbox-prev" class="lightbox-btn lightbox-nav lightbox-prev" type="button" aria-label="รูปก่อนหน้า">‹</button>
+      <button id="lightbox-next" class="lightbox-btn lightbox-nav lightbox-next" type="button" aria-label="รูปถัดไป">›</button>
+
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-info">
+        <span class="lightbox-date" id="lightbox-date"></span>
+        <h3 class="lightbox-caption" id="lightbox-caption"></h3>
+        <p class="lightbox-message" id="lightbox-message"></p>
+        <span class="lightbox-counter" id="lightbox-counter"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- หน้าสุดท้ายเต็มจอ: ต้นคริสต์มาส 3D ASCII บนท้องฟ้ายามค่ำคืน + ข้อความซึ้งๆ -->
+  <section id="finale-page" class="finale-page" role="dialog" aria-modal="true" aria-labelledby="finale-title" hidden>
+    <div class="finale-topbar">
+      <button id="finale-back-btn" class="finale-pill-btn" type="button">← กลับไปดูรูปความทรงจำ</button>
+      <button id="finale-replay-btn" class="finale-pill-btn finale-pill-btn--accent" type="button">เล่นข้อความอีกรอบ</button>
+    </div>
+
+    <div class="finale-layout">
+      <div class="finale-stage">
+        <canvas id="ascii-tree-canvas" aria-label="แอนิเมชันต้นคริสต์มาส 3 มิติแบบตัวอักษร ASCII ใต้แสงเหนือ"></canvas>
+      </div>
+
+      <div class="finale-message-panel">
+        <span class="finale-badge" id="finale-badge">ใต้แสงเหนือและต้นคริสต์มาสของเรา</span>
+        <h2 class="finale-title" id="finale-title">สุขสันต์วันครบรอบนะ คนที่เค้ารักที่สุด</h2>
+        <div id="finale-lines" class="finale-lines" aria-live="polite"></div>
+        <div id="finale-signoff" class="finale-signoff">
+          <p class="finale-closing" id="finale-closing"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- โหลดไฟล์แบบปกติเพื่อให้เปิดผ่าน file:// ได้โดยตรง -->
+  <script src="config.js"></script>
+  <script src="ascii-tree.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

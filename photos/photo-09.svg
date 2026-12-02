@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="รูปตัวอย่างที่ 9 ตุ๊กตาหิมะยิ้มแฉ่ง">
+  <defs>
+    <linearGradient id="bg9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1B32"/>
+      <stop offset="65%" stop-color="#163554"/>
+      <stop offset="100%" stop-color="#E6F4FA"/>
+    </linearGradient>
+    <linearGradient id="aur9" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg9)"/>
+  <path d="M0 150 Q200 65 390 135 T600 100 L600 230 Q390 185 200 245 T0 210 Z" fill="url(#aur9)"/>
+  <path d="M0 445 Q180 415 360 440 T600 425 L600 600 L0 600 Z" fill="#F8FAFC"/>
+  <!-- Snowman Body -->
+  <circle cx="300" cy="392" r="96" fill="#FFFFFF" stroke="#DCEAF4" stroke-width="4"/>
+  <circle cx="300" cy="252" r="68" fill="#FFFFFF" stroke="#DCEAF4" stroke-width="4"/>
+  <!-- Arms -->
+  <path d="M215 360 L150 315 M172 329 L160 302" stroke="#6B4423" stroke-width="10" stroke-linecap="round"/>
+  <path d="M385 360 L450 315 M428 329 L440 302" stroke="#6B4423" stroke-width="10" stroke-linecap="round"/>
+  <!-- Scarf -->
+  <rect x="242" y="302" width="116" height="28" rx="14" fill="#E11D48"/>
+  <rect x="316" y="314" width="28" height="72" rx="12" transform="rotate(-10 330 350)" fill="#BE123C"/>
+  <!-- Hat -->
+  <rect x="246" y="182" width="108" height="16" rx="8" fill="#0F766E"/>
+  <rect x="262" y="130" width="76" height="56" rx="10" fill="#1E293B"/>
+  <rect x="262" y="168" width="76" height="12" fill="#E11D48"/>
+  <!-- Face & Buttons -->
+  <circle cx="278" cy="242" r="6" fill="#242236"/><circle cx="322" cy="242" r="6" fill="#242236"/>
+  <polygon points="300,250 336,260 300,268" fill="#F59E0B"/>
+  <path d="M278 276 Q300 292 322 276" fill="none" stroke="#242236" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="264" cy="260" r="8" fill="#FDA4AF" opacity="0.7"/><circle cx="336" cy="260" r="8" fill="#FDA4AF" opacity="0.7"/>
+  <circle cx="300" cy="368" r="7" fill="#1E293B"/><circle cx="300" cy="400" r="7" fill="#1E293B"/><circle cx="300" cy="432" r="7" fill="#1E293B"/>
+  <g fill="#F8FAFC" opacity="0.9">
+    <circle cx="115" cy="115" r="3.5"/><circle cx="485" cy="125" r="3.5"/><circle cx="150" cy="220" r="3"/><circle cx="465" cy="230" r="3"/>
+  </g>
+  <g transform="translate(22 22)">
+    <rect width="74" height="30" rx="15" fill="#FFFDF8" fill-opacity="0.9"/>
+    <text x="37" y="20" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#242236">รูปที่ 9</text>
+  </g>
+</svg>

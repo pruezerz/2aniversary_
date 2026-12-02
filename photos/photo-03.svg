@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="รูปตัวอย่างที่ 3 ต้นคริสต์มาสใต้แสงเหนือ">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#071222"/>
+      <stop offset="65%" stop-color="#0E253D"/>
+      <stop offset="100%" stop-color="#17344E"/>
+    </linearGradient>
+    <linearGradient id="aurora3" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#2DD4BF" stop-opacity="0.55"/>
+      <stop offset="68%" stop-color="#A78BFA" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="starGlow3" cx="50%" cy="22%" r="32%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FDE047" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#sky3)"/>
+  <path d="M-20 190 Q150 60 310 155 T620 110 L620 270 Q420 210 260 280 T-20 260 Z" fill="url(#aurora3)"/>
+  <circle cx="300" cy="145" r="170" fill="url(#starGlow3)"/>
+  <g fill="#F8FAFC" opacity="0.85">
+    <circle cx="90" cy="85" r="3"/><circle cx="170" cy="120" r="2.5"/><circle cx="445" cy="95" r="3"/>
+    <circle cx="515" cy="145" r="2.5"/><circle cx="120" cy="215" r="2"/><circle cx="485" cy="240" r="3"/>
+  </g>
+  <path d="M0 465 Q180 442 360 462 T600 452 L600 600 L0 600 Z" fill="#E6F4FA"/>
+  <rect x="276" y="420" width="48" height="62" rx="6" fill="#6B4423"/>
+  <polygon points="150,430 300,262 450,430" fill="#1D4D3A"/>
+  <polygon points="175,355 300,202 425,355" fill="#27634B"/>
+  <polygon points="205,275 300,140 395,275" fill="#327A5E"/>
+  <path d="M235 246 Q300 282 368 250" fill="none" stroke="#FDE047" stroke-width="6" stroke-linecap="round"/>
+  <path d="M198 334 Q300 376 404 336" fill="none" stroke="#FDE047" stroke-width="6" stroke-linecap="round"/>
+  <path d="M168 412 Q300 452 434 410" fill="none" stroke="#FDE047" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="265" cy="224" r="10" fill="#E11D48"/><circle cx="332" cy="242" r="9" fill="#FBBF24"/>
+  <circle cx="242" cy="312" r="12" fill="#FBBF24"/><circle cx="318" cy="300" r="11" fill="#E11D48"/>
+  <circle cx="362" cy="328" r="10" fill="#A7F3D0"/><circle cx="218" cy="392" r="13" fill="#E11D48"/>
+  <circle cx="295" cy="382" r="12" fill="#FFFDF8"/><circle cx="376" cy="396" r="12" fill="#FBBF24"/>
+  <polygon points="300,84 313,114 345,117 320,138 328,169 300,151 272,169 280,138 255,117 287,114" fill="#FDE047" stroke="#FFFDF8" stroke-width="2.5"/>
+  <g transform="translate(22 22)">
+    <rect width="74" height="30" rx="15" fill="#FFFDF8" fill-opacity="0.9"/>
+    <text x="37" y="20" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#242236">รูปที่ 3</text>
+  </g>
+</svg>

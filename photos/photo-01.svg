@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="รูปตัวอย่างที่ 1 แก้วโกโก้อุ่นๆ สองใบ">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDF7EE"/>
+      <stop offset="100%" stop-color="#F6DDD8"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#F3D999" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F3D999" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg1)"/>
+  <circle cx="300" cy="310" r="240" fill="url(#glow1)"/>
+  <!-- Snowflakes -->
+  <g fill="#FFFFFF" opacity="0.85">
+    <circle cx="90" cy="95" r="5"/><circle cx="150" cy="145" r="3.5"/><circle cx="485" cy="90" r="5"/>
+    <circle cx="520" cy="170" r="4"/><circle cx="110" cy="240" r="3"/><circle cx="450" cy="245" r="3.5"/>
+  </g>
+  <!-- Table -->
+  <ellipse cx="300" cy="470" rx="245" ry="44" fill="#EBD4BA"/>
+  <ellipse cx="300" cy="462" rx="235" ry="38" fill="#F5E5D0"/>
+  <!-- Steam -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.78">
+    <path d="M185 210 C170 180, 200 160, 185 130"/>
+    <path d="M220 202 C208 175, 232 152, 220 124"/>
+    <path d="M380 205 C365 176, 395 155, 380 125"/>
+    <path d="M415 212 C402 184, 426 162, 415 134"/>
+  </g>
+  <!-- Left Mug (Berry Red) -->
+  <path d="M148 315 C110 315, 110 390, 148 390" fill="none" stroke="#C43B4B" stroke-width="18" stroke-linecap="round"/>
+  <rect x="145" y="275" width="128" height="150" rx="24" fill="#C43B4B"/>
+  <rect x="145" y="275" width="128" height="32" rx="14" fill="#9B2836"/>
+  <ellipse cx="209" cy="278" rx="64" ry="18" fill="#FFFDF8"/>
+  <ellipse cx="209" cy="278" rx="54" ry="13" fill="#6B4423"/>
+  <!-- Marshmallow heart left -->
+  <path d="M209 282 C209 275, 198 271, 194 277 C190 283, 209 293, 209 293 C209 293, 228 283, 224 277 C220 271, 209 275, 209 282 Z" fill="#FFFDF8"/>
+  <!-- Mug face left -->
+  <circle cx="190" cy="348" r="5" fill="#FFFDF8"/><circle cx="228" cy="348" r="5" fill="#FFFDF8"/>
+  <path d="M201 359 Q209 367 217 359" fill="none" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="177" cy="358" r="7" fill="#F6DDD8" opacity="0.6"/><circle cx="241" cy="358" r="7" fill="#F6DDD8" opacity="0.6"/>
+  <!-- Right Mug (Pine Green) -->
+  <path d="M452 315 C490 315, 490 390, 452 390" fill="none" stroke="#2E5B46" stroke-width="18" stroke-linecap="round"/>
+  <rect x="327" y="275" width="128" height="150" rx="24" fill="#2E5B46"/>
+  <rect x="327" y="275" width="128" height="32" rx="14" fill="#214233"/>
+  <ellipse cx="391" cy="278" rx="64" ry="18" fill="#FFFDF8"/>
+  <ellipse cx="391" cy="278" rx="54" ry="13" fill="#6B4423"/>
+  <!-- Marshmallow heart right -->
+  <path d="M391 282 C391 275, 380 271, 376 277 C372 283, 391 293, 391 293 C391 293, 410 283, 406 277 C402 271, 391 275, 391 282 Z" fill="#FFFDF8"/>
+  <!-- Mug face right -->
+  <circle cx="372" cy="348" r="5" fill="#FFFDF8"/><circle cx="410" cy="348" r="5" fill="#FFFDF8"/>
+  <path d="M383 359 Q391 367 399 359" fill="none" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="359" cy="358" r="7" fill="#F6DDD8" opacity="0.6"/><circle cx="423" cy="358" r="7" fill="#F6DDD8" opacity="0.6"/>
+  <!-- Floating heart between mugs -->
+  <path d="M300 220 C300 206, 282 199, 275 210 C268 221, 300 242, 300 242 C300 242, 332 221, 325 210 C318 199, 300 206, 300 220 Z" fill="#C43B4B"/>
+  <!-- Corner Badge -->
+  <g transform="translate(22 22)">
+    <rect width="74" height="30" rx="15" fill="#FFFDF8" fill-opacity="0.88" stroke="#E5D1B8"/>
+    <text x="37" y="20" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#7A6358">รูปที่ 1</text>
+  </g>
+</svg>

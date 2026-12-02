@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="รูปตัวอย่างที่ 5 คู่รักคุกกี้ขนมปังขิง">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132944"/>
+      <stop offset="100%" stop-color="#223B58"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx="50%" cy="55%" r="48%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg5)"/>
+  <circle cx="300" cy="320" r="240" fill="url(#glow5)"/>
+  <g fill="#F8FAFC" opacity="0.8">
+    <circle cx="105" cy="95" r="3"/><circle cx="210" cy="70" r="2.5"/><circle cx="430" cy="88" r="3.5"/><circle cx="510" cy="145" r="2.5"/>
+  </g>
+  <ellipse cx="300" cy="482" rx="225" ry="36" fill="#E6F4FA"/>
+  <g transform="translate(212, 300)">
+    <circle cx="0" cy="-95" r="52" fill="#B97A45"/>
+    <rect x="-42" y="-48" width="84" height="118" rx="34" fill="#B97A45"/>
+    <rect x="-78" y="-38" width="66" height="32" rx="16" transform="rotate(-18 -45 -22)" fill="#B97A45"/>
+    <rect x="12" y="-38" width="66" height="32" rx="16" transform="rotate(18 45 -22)" fill="#B97A45"/>
+    <rect x="-38" y="45" width="32" height="72" rx="16" fill="#B97A45"/>
+    <rect x="6" y="45" width="32" height="72" rx="16" fill="#B97A45"/>
+    <circle cx="-18" cy="-102" r="6" fill="#242236"/><circle cx="18" cy="-102" r="6" fill="#242236"/>
+    <path d="M-16 -80 Q0 -66 16 -80" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-28" cy="-88" r="7" fill="#FB7185" opacity="0.55"/><circle cx="28" cy="-88" r="7" fill="#FB7185" opacity="0.55"/>
+    <polygon points="-20,-42 0,-32 -20,-22" fill="#E11D48"/>
+    <polygon points="20,-42 0,-32 20,-22" fill="#E11D48"/>
+    <circle cx="0" cy="-32" r="6" fill="#9F1239"/>
+    <circle cx="0" cy="-4" r="7" fill="#FFFDF8"/><circle cx="0" cy="22" r="7" fill="#0F766E"/>
+  </g>
+  <g transform="translate(388, 300)">
+    <circle cx="0" cy="-95" r="52" fill="#C58650"/>
+    <rect x="-42" y="-48" width="84" height="118" rx="34" fill="#C58650"/>
+    <rect x="-78" y="-38" width="66" height="32" rx="16" transform="rotate(-18 -45 -22)" fill="#C58650"/>
+    <rect x="12" y="-38" width="66" height="32" rx="16" transform="rotate(18 45 -22)" fill="#C58650"/>
+    <rect x="-38" y="45" width="32" height="72" rx="16" fill="#C58650"/>
+    <rect x="6" y="45" width="32" height="72" rx="16" fill="#C58650"/>
+    <polygon points="-24,-150 -4,-138 -24,-126" fill="#E11D48"/>
+    <polygon points="16,-150 -4,-138 16,-126" fill="#E11D48"/>
+    <circle cx="-4" cy="-138" r="6" fill="#9F1239"/>
+    <circle cx="-18" cy="-102" r="6" fill="#242236"/><circle cx="18" cy="-102" r="6" fill="#242236"/>
+    <path d="M-16 -80 Q0 -66 16 -80" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-28" cy="-88" r="7" fill="#FB7185" opacity="0.55"/><circle cx="28" cy="-88" r="7" fill="#FB7185" opacity="0.55"/>
+    <path d="M-40 16 Q-20 30 0 16 Q20 30 40 16" fill="none" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="-14" r="7" fill="#E11D48"/>
+  </g>
+  <path d="M300 282 C300 264, 274 254, 265 270 C256 286, 300 318, 300 318 C300 318, 344 286, 335 270 C326 254, 300 264, 300 282 Z" fill="#E11D48" stroke="#FFFDF8" stroke-width="4"/>
+  <g transform="translate(22 22)">
+    <rect width="74" height="30" rx="15" fill="#FFFDF8" fill-opacity="0.9"/>
+    <text x="37" y="20" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#242236">รูปที่ 5</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="รูปตัวอย่างที่ 7 ดูแสงเหนือด้วยกัน">
+  <defs>
+    <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050C1A"/>
+      <stop offset="60%" stop-color="#0C223B"/>
+      <stop offset="100%" stop-color="#14324E"/>
+    </linearGradient>
+    <linearGradient id="aur7a" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#34D399" stop-opacity="0.72"/>
+      <stop offset="68%" stop-color="#2DD4BF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aur7b" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#C084FC" stop-opacity="0.48"/>
+      <stop offset="80%" stop-color="#38BDF8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#sky7)"/>
+  <path d="M-30 220 Q130 90 290 180 T630 130 L630 305 Q430 230 265 305 T-30 285 Z" fill="url(#aur7a)"/>
+  <path d="M-20 155 Q180 55 360 140 T620 85 L620 205 Q440 150 250 215 T-20 190 Z" fill="url(#aur7b)"/>
+  <g fill="#F8FAFC" opacity="0.9">
+    <circle cx="85" cy="70" r="2.5"/><circle cx="195" cy="95" r="3"/><circle cx="330" cy="60" r="2.5"/>
+    <circle cx="470" cy="85" r="3.5"/><circle cx="535" cy="165" r="2"/><circle cx="115" cy="180" r="2"/>
+  </g>
+  <!-- Snowy mountains -->
+  <polygon points="0,440 145,300 290,440" fill="#1E3A5F"/>
+  <polygon points="180,440 355,275 530,440" fill="#17304F"/>
+  <polygon points="390,440 520,315 600,400 600,440" fill="#1E3A5F"/>
+  <!-- Foreground snow hill -->
+  <path d="M0 440 Q180 400 360 432 T600 415 L600 600 L0 600 Z" fill="#E6F4FA"/>
+  <!-- Cute couple silhouettes watching Aurora -->
+  <g fill="#1E293B">
+    <circle cx="272" cy="402" r="18"/><path d="M250 482 C250 435, 294 435, 294 482 Z"/>
+    <circle cx="326" cy="408" r="17"/><path d="M305 482 C305 440, 347 440, 347 482 Z"/>
+  </g>
+  <path d="M300 370 C300 361, 288 356, 284 363 C280 370, 300 384, 300 384 C300 384, 320 370, 316 363 C312 356, 300 361, 300 370 Z" fill="#FB7185"/>
+  <g transform="translate(22 22)">
+    <rect width="74" height="30" rx="15" fill="#FFFDF8" fill-opacity="0.9"/>
+    <text x="37" y="20" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#242236">รูปที่ 7</text>
+  </g>
+</svg>

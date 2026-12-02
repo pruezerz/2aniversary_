@@ -1,0 +1,1227 @@
+/* ============================================================================
+ * ธีมแสงเหนือแบบนอร์ดิก & สมุดภาพงานคราฟต์ (ลดความแข็งแบบ AI ให้ดูละมุนเหมือนงานทำมือ)
+ * ============================================================================ */
+:root {
+  --sky-deep: #08101b;
+  --sky-mid: #0e1a2b;
+  --sky-soft: #132236;
+
+  --aurora-sage: #3e9c8c;
+  --aurora-teal: #29747a;
+  --aurora-plum: #6e5a8a;
+
+  --ivory: #f4ece0;
+  --ivory-soft: #d7cfc2;
+  --paper-polaroid: #fbf8f2;
+  --paper-note: #f7f2e8;
+  --paper-letter: #faf5eb;
+
+  --ink-dark: #2a2420;
+  --ink-muted: #6c6158;
+  --crimson: #9e333e;
+  --crimson-deep: #7a232d;
+  --pine: #2a5b4e;
+  --champagne: #e8ce94;
+  --champagne-deep: #b89452;
+
+  --font-editorial: "Noto Serif Thai", Georgia, serif;
+  --font-body: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif;
+  --font-hand: "Mali", "Noto Sans Thai", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 55%, var(--sky-soft) 100%);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+html:has(body.is-modal-open),
+body.is-modal-open {
+  overflow: hidden;
+}
+
+/* ============================================================================
+ * ท้องฟ้าแสงเหนือแบบม่านแสง (ไม่ใช้ก้อนกลมเบลอสีจัด) + เกรนฟิล์มบางๆ
+ * ============================================================================ */
+.aurora-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora-curtain {
+  position: absolute;
+  top: -15%;
+  height: 75vh;
+  filter: blur(48px);
+  will-change: transform;
+}
+
+.aurora-curtain--1 {
+  left: -8%;
+  width: 72vw;
+  background: linear-gradient(
+    112deg,
+    transparent 12%,
+    rgba(62, 156, 140, 0.22) 34%,
+    rgba(41, 116, 122, 0.14) 56%,
+    transparent 82%
+  );
+  transform: skewX(-14deg);
+  animation: curtainSwayA 24s ease-in-out infinite alternate;
+}
+
+.aurora-curtain--2 {
+  right: -10%;
+  width: 66vw;
+  background: linear-gradient(
+    245deg,
+    transparent 15%,
+    rgba(110, 90, 138, 0.18) 38%,
+    rgba(62, 156, 140, 0.11) 62%,
+    transparent 85%
+  );
+  transform: skewX(11deg);
+  animation: curtainSwayB 28s ease-in-out infinite alternate;
+}
+
+.aurora-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 14% 18%, rgba(244, 236, 224, 0.72), transparent),
+    radial-gradient(1px 1px at 31% 9%, rgba(232, 206, 148, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 47% 24%, rgba(244, 236, 224, 0.65), transparent),
+    radial-gradient(1px 1px at 67% 13%, rgba(244, 236, 224, 0.58), transparent),
+    radial-gradient(1.2px 1.2px at 84% 21%, rgba(232, 206, 148, 0.65), transparent),
+    radial-gradient(1px 1px at 90% 45%, rgba(244, 236, 224, 0.5), transparent),
+    radial-gradient(1px 1px at 19% 64%, rgba(244, 236, 224, 0.5), transparent),
+    radial-gradient(1px 1px at 74% 76%, rgba(244, 236, 224, 0.45), transparent);
+}
+
+.aurora-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+@keyframes curtainSwayA {
+  0% { transform: skewX(-14deg) translate3d(-3%, 0, 0); }
+  100% { transform: skewX(-8deg) translate3d(5%, 3%, 0); }
+}
+
+@keyframes curtainSwayB {
+  0% { transform: skewX(11deg) translate3d(3%, -2%, 0); }
+  100% { transform: skewX(16deg) translate3d(-5%, 3%, 0); }
+}
+
+#snow-canvas,
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#snow-canvas { z-index: 2; }
+#confetti-canvas { z-index: 50; }
+
+/* ============================================================================
+ * หน้าแรก: กล่องของขวัญวางอย่างสงบกลางท้องฟ้ายามค่ำคืน (ไม่มีกล่องแก้วครอบ)
+ * ============================================================================ */
+.gift-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.gift-intro.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-stage {
+  max-width: 500px;
+  width: 100%;
+  padding: 16px 8px;
+  text-align: center;
+}
+
+/* ป้ายกระดาษคล้องของขวัญแบบงานทำมือ */
+.intro-tag {
+  position: relative;
+  display: inline-block;
+  padding: 6px 18px 6px 26px;
+  background: var(--paper-letter);
+  color: var(--crimson-deep);
+  font-family: var(--font-hand);
+  font-size: 0.96rem;
+  font-weight: 600;
+  border-radius: 2px;
+  box-shadow: 0 6px 16px rgba(4, 8, 16, 0.35);
+  transform: rotate(-1.5deg);
+}
+
+.intro-tag::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--sky-mid);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+.intro-headline {
+  margin: 20px 0 8px;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: clamp(1.55rem, 4.4vw, 2.15rem);
+  line-height: 1.38;
+  color: var(--ivory);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.intro-subline {
+  margin: 0 0 28px;
+  color: var(--ivory-soft);
+  font-size: 0.98rem;
+}
+
+.gift-box-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 204px;
+  height: 204px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-glow {
+  position: absolute;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 206, 148, 0.22), transparent 72%);
+  animation: softBreathe 3.2s ease-in-out infinite;
+}
+
+.gift-box {
+  position: relative;
+  width: 146px;
+  height: 132px;
+  display: block;
+  animation: giftGentleFloat 3.4s ease-in-out infinite;
+  transition: transform 0.28s ease;
+}
+
+.gift-box-btn:hover .gift-box,
+.gift-box-btn:focus-visible .gift-box {
+  transform: scale(1.045);
+}
+
+.gift-box-btn:focus-visible {
+  outline: 1.5px solid var(--champagne);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+.gift-lid {
+  position: absolute;
+  top: 0;
+  left: -7px;
+  width: 160px;
+  height: 34px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #ad3b47, var(--crimson));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.gift-lid-ribbon {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 22px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--champagne), var(--champagne-deep));
+}
+
+.gift-bow {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 28px;
+}
+
+.bow-loop {
+  position: absolute;
+  top: 4px;
+  width: 32px;
+  height: 20px;
+  border: 4.5px solid var(--champagne);
+  border-radius: 50% 50% 50% 12%;
+  background: rgba(232, 206, 148, 0.14);
+}
+
+.bow-loop--left {
+  left: 2px;
+  transform: rotate(-15deg);
+}
+
+.bow-loop--right {
+  right: 2px;
+  border-radius: 50% 50% 12% 50%;
+  transform: rotate(15deg);
+}
+
+.bow-knot {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--champagne-deep);
+}
+
+.gift-body {
+  position: absolute;
+  top: 31px;
+  left: 0;
+  width: 146px;
+  height: 101px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(165deg, var(--crimson), var(--crimson-deep));
+  box-shadow: 0 18px 34px rgba(3, 6, 14, 0.62);
+  overflow: hidden;
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 22px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--champagne), var(--champagne-deep));
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  top: 43%;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(90deg, var(--champagne-deep), var(--champagne), var(--champagne-deep));
+}
+
+.gift-box-btn.is-opening .gift-lid {
+  transform: translateY(-56px) rotate(-13deg);
+  opacity: 0;
+}
+
+.gift-box-btn.is-opening .gift-box {
+  animation: none;
+  transform: scale(1.06);
+}
+
+.intro-hint {
+  margin: 14px 0 0;
+  color: var(--champagne);
+  font-family: var(--font-hand);
+  font-size: 0.98rem;
+}
+
+@keyframes giftGentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes softBreathe {
+  0%, 100% { transform: scale(0.96); opacity: 0.7; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+/* ============================================================================
+ * หน้าหลัก: บอร์ดโพลารอยด์ + การ์ดจดหมาย
+ * ============================================================================ */
+.main-content {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  padding-bottom: 52px;
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.main-content.is-hidden {
+  display: none;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.fairy-lights {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fairy-wire {
+  width: 100%;
+  height: 54px;
+  display: block;
+}
+
+.bulb-row {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 16px 3% 0;
+}
+
+.bulb {
+  width: 9px;
+  height: 14px;
+  border-radius: 50% 50% 60% 60%;
+  animation: warmTwinkle 2.8s ease-in-out infinite;
+}
+
+.bulb:nth-child(2n) { animation-delay: 0.7s; margin-top: 8px; }
+.bulb:nth-child(3n) { animation-delay: 1.4s; margin-top: 3px; }
+
+.bulb--gold { background: #f2da9d; box-shadow: 0 0 11px rgba(242, 218, 157, 0.78); }
+.bulb--sage { background: #7ac9b8; box-shadow: 0 0 10px rgba(122, 201, 184, 0.65); }
+.bulb--rose { background: #df848e; box-shadow: 0 0 10px rgba(223, 132, 142, 0.65); }
+
+@keyframes warmTwinkle {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.98; }
+}
+
+/* ส่วนหัวแบบงานบรรณาธิการ (ไม่มีป้ายแคปซูลซ้อนหลายชั้น) */
+.hero {
+  max-width: 720px;
+  margin: 10px auto 34px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.hero-badge {
+  margin: 0 0 10px;
+  color: var(--champagne);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.hero-title {
+  margin: 0 0 10px;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 4.4vw, 2.65rem);
+  line-height: 1.32;
+  color: var(--ivory);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+}
+
+.hero-subtitle {
+  margin: 0 auto 16px;
+  max-width: 560px;
+  color: var(--ivory-soft);
+  font-size: 1rem;
+}
+
+.hero-instruction {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 0 0;
+  border-top: 1px solid rgba(232, 206, 148, 0.25);
+  color: rgba(232, 206, 148, 0.88);
+  font-size: 0.85rem;
+}
+
+/* ============================================================================
+ * บอร์ดโพลารอยด์ฟิล์มด้าน & เทปกระดาษฉีกมือ
+ * ============================================================================ */
+.board-section {
+  max-width: 1100px;
+  margin: 0 auto 62px;
+  padding: 12px 20px;
+}
+
+.polaroid-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 30px;
+  align-items: start;
+}
+
+.polaroid-scene {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.35s ease;
+}
+
+.polaroid-scene:nth-child(3n + 2) {
+  margin-top: 18px;
+}
+
+.polaroid-scene:hover {
+  transform: rotate(0deg) translateY(-3px);
+  z-index: 4;
+}
+
+.polaroid-card {
+  position: relative;
+  display: grid;
+  width: 100%;
+  transform: perspective(1200px) rotateY(0deg);
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.polaroid-card.is-flipped {
+  transform: perspective(1200px) rotateY(180deg);
+}
+
+.polaroid-card:focus-visible {
+  outline: 1.5px solid var(--champagne);
+  outline-offset: 8px;
+}
+
+.polaroid-face {
+  grid-area: 1 / 1;
+  position: relative;
+  padding: 12px 12px 22px;
+  border-radius: 2px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 18px 34px rgba(4, 8, 16, 0.56), 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.polaroid-face--front {
+  background: var(--paper-polaroid);
+  color: var(--ink-dark);
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.polaroid-face--back {
+  background: repeating-linear-gradient(
+      to bottom,
+      var(--paper-note) 0px,
+      var(--paper-note) 27px,
+      rgba(108, 97, 88, 0.16) 28px
+    );
+  color: var(--ink-dark);
+  transform: rotateY(180deg) translateZ(1px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 18px 18px;
+}
+
+.polaroid-card.is-flipped .polaroid-face--front { pointer-events: none; }
+.polaroid-card:not(.is-flipped) .polaroid-face--back { pointer-events: none; }
+
+/* เทปวาชิฉีกขอบ */
+.washi-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-1.6deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  clip-path: polygon(2% 0, 98% 2%, 100% 24%, 97% 50%, 100% 78%, 97% 100%, 3% 98%, 0 74%, 2% 48%, 0 22%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+
+.tape--aurora-teal {
+  background: repeating-linear-gradient(45deg, rgba(62, 156, 140, 0.72), rgba(62, 156, 140, 0.72) 8px, rgba(244, 236, 224, 0.78) 8px, rgba(244, 236, 224, 0.78) 14px);
+}
+
+.tape--berry-gingham {
+  background: repeating-linear-gradient(90deg, rgba(158, 51, 62, 0.72) 0 9px, rgba(250, 245, 235, 0.85) 9px 18px);
+}
+
+.tape--starry-violet {
+  background: radial-gradient(circle at 25% 50%, rgba(232, 206, 148, 0.85) 1.5px, transparent 2px) 0 0 / 18px 22px, rgba(110, 90, 138, 0.76);
+}
+
+.tape--pine-gold {
+  background: repeating-linear-gradient(-45deg, rgba(42, 91, 78, 0.78), rgba(42, 91, 78, 0.78) 9px, rgba(232, 206, 148, 0.72) 9px, rgba(232, 206, 148, 0.72) 14px);
+}
+
+/* กรอบรูปฟิล์ม (overflow:hidden อยู่เฉพาะตรงนี้เท่านั้นเพื่อรักษา 3D flip) */
+.polaroid-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 1px;
+  overflow: hidden;
+  background: #0d1826;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-img-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+  color: var(--ivory-soft);
+  font-size: 0.9rem;
+}
+
+.zoom-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 24, 38, 0.76);
+  color: var(--ivory);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.zoom-btn:hover,
+.zoom-btn:focus-visible {
+  background: var(--crimson);
+  transform: scale(1.06);
+}
+
+.polaroid-caption-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.polaroid-caption {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  line-height: 1.45;
+}
+
+.polaroid-sticker {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  opacity: 0.92;
+}
+
+.polaroid-flip-hint {
+  margin: 6px 0 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* ด้านหลังโพลารอยด์ */
+.back-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(108, 97, 88, 0.35);
+}
+
+.back-date {
+  font-family: var(--font-hand);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--pine);
+}
+
+.back-message {
+  margin: 14px 0;
+  font-family: var(--font-hand);
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: var(--ink-dark);
+  white-space: pre-line;
+}
+
+.back-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.back-zoom-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid rgba(158, 51, 62, 0.35);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--crimson-deep);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.back-zoom-btn:hover {
+  background: var(--crimson);
+  color: var(--paper-letter);
+}
+
+.back-flip-hint {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* ============================================================================
+ * การ์ดจดหมายอวยพรกระดาษคอตตอน (ไม่ใช้กรอบ callout หรือแถบสีจัด)
+ * ============================================================================ */
+.letter-section {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+
+.letter-card {
+  position: relative;
+  padding: 46px 40px 42px;
+  border-radius: 4px;
+  background: var(--paper-letter);
+  color: var(--ink-dark);
+  box-shadow:
+    inset 0 0 0 11px var(--paper-letter),
+    inset 0 0 0 12px rgba(108, 97, 88, 0.22),
+    0 24px 54px rgba(4, 8, 16, 0.56);
+}
+
+.letter-decor-top {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.letter-badge {
+  margin: 0 0 6px;
+  text-align: center;
+  color: var(--pine);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.letter-heading {
+  margin: 0 0 24px;
+  text-align: center;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 3.8vw, 1.95rem);
+  color: var(--crimson-deep);
+}
+
+.letter-greeting {
+  margin: 0 0 14px;
+  font-family: var(--font-editorial);
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+
+.letter-paragraphs p {
+  margin: 0 0 15px;
+  font-family: var(--font-editorial);
+  font-size: 1.01rem;
+  line-height: 1.95;
+  color: var(--ink-dark);
+}
+
+.letter-signoff {
+  margin-top: 24px;
+  text-align: right;
+  font-family: var(--font-editorial);
+}
+
+.letter-closing {
+  margin: 0 0 4px;
+  color: var(--ink-muted);
+}
+
+.letter-signature {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--crimson-deep);
+}
+
+.letter-ps {
+  margin: 24px 0 0 72px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(108, 97, 88, 0.32);
+  font-family: var(--font-hand);
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.wax-seal {
+  position: absolute;
+  left: 32px;
+  bottom: 28px;
+  opacity: 0.94;
+  pointer-events: none;
+}
+
+.finale-cta-wrap {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.finale-cta-sub {
+  margin: 0 0 14px;
+  color: var(--ivory-soft);
+  font-size: 0.95rem;
+}
+
+.open-finale-btn {
+  min-height: 50px;
+  padding: 13px 28px;
+  border: 1px solid rgba(232, 206, 148, 0.58);
+  border-radius: 4px;
+  background: rgba(17, 32, 49, 0.88);
+  color: var(--champagne);
+  font-family: var(--font-editorial);
+  font-size: 1.04rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(4, 8, 16, 0.45);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.open-finale-btn:hover,
+.open-finale-btn:focus-visible {
+  background: rgba(29, 53, 79, 0.95);
+  border-color: var(--champagne);
+  transform: translateY(-2px);
+}
+
+.site-footer {
+  max-width: 720px;
+  margin: 26px auto 0;
+  padding: 0 20px;
+  text-align: center;
+  color: rgba(215, 207, 194, 0.72);
+  font-size: 0.88rem;
+}
+
+.replay-gift-btn {
+  min-height: 40px;
+  padding: 7px 16px;
+  border: 1px solid rgba(215, 207, 194, 0.28);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ivory-soft);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.replay-gift-btn:hover {
+  border-color: var(--champagne);
+  color: var(--champagne);
+}
+
+/* ============================================================================
+ * หน้าต่างซูมรูปเต็มจอ (Lightbox)
+ * ============================================================================ */
+.lightbox[hidden] { display: none; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 12, 20, 0.86);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+  max-height: 90dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  background: var(--paper-polaroid);
+  color: var(--ink-dark);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-media {
+  background: #09121e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  max-height: 90dvh;
+}
+
+.lightbox-media img {
+  max-width: 100%;
+  max-height: 88dvh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-info {
+  padding: 52px 66px 30px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lightbox-date {
+  font-family: var(--font-hand);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--pine);
+}
+
+.lightbox-caption {
+  margin: 8px 0 10px;
+  font-family: var(--font-editorial);
+  font-size: 1.32rem;
+  color: var(--crimson-deep);
+}
+
+.lightbox-message {
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+.lightbox-counter {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.lightbox-btn {
+  position: absolute;
+  z-index: 2;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(12, 22, 34, 0.82);
+  color: var(--ivory);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-btn:hover { background: var(--crimson); }
+.lightbox-close { top: 12px; right: 12px; font-size: 1.05rem; }
+.lightbox-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 12px; top: 50%; transform: translateY(-50%); }
+
+/* ============================================================================
+ * หน้าสุดท้ายเต็มจอ: ต้นคริสต์มาส 3D ASCII + ข้อความซึ้งๆ ทีละประโยค
+ * ============================================================================ */
+.finale-page[hidden] { display: none; }
+
+.finale-page {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow-y: auto;
+  padding: 18px 20px 34px;
+  background: radial-gradient(ellipse at top, #0d1d31 0%, #050b14 72%);
+  color: var(--ivory);
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.finale-page.is-visible { opacity: 1; }
+
+.finale-topbar {
+  max-width: 1160px;
+  margin: 0 auto 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.finale-pill-btn {
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 3px;
+  border: 1px solid rgba(244, 236, 224, 0.26);
+  background: rgba(12, 22, 36, 0.72);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.finale-pill-btn--accent {
+  border-color: rgba(232, 206, 148, 0.5);
+  color: var(--champagne);
+}
+
+.finale-pill-btn:hover { background: rgba(22, 38, 58, 0.92); }
+
+.finale-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.75fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.finale-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 236, 224, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+  background: #060911;
+}
+
+#ascii-tree-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 82vh;
+  object-fit: contain;
+  background: #060911;
+}
+
+.finale-message-panel { padding: 14px 8px; }
+
+.finale-badge {
+  display: inline-block;
+  color: var(--champagne);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(232, 206, 148, 0.35);
+  padding-bottom: 4px;
+}
+
+.finale-title {
+  margin: 14px 0 22px;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 3.4vw, 2.05rem);
+  line-height: 1.38;
+  color: var(--ivory);
+}
+
+.finale-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.finale-line {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1rem, 2.2vw, 1.12rem);
+  line-height: 1.85;
+  color: var(--ivory-soft);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.finale-line.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.finale-signoff {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(232, 206, 148, 0.24);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.finale-signoff.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.finale-closing {
+  margin: 0 0 6px;
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--champagne);
+}
+
+.finale-signature {
+  margin: 0;
+  color: var(--ivory-soft);
+  font-size: 0.95rem;
+}
+
+/* ============================================================================
+ * Responsive สำหรับแท็บเล็ตและมือถือ
+ * ============================================================================ */
+@media (max-width: 1023px) {
+  .polaroid-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 22px;
+  }
+
+  .polaroid-scene:nth-child(3n + 2) { margin-top: 0; }
+
+  .finale-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #ascii-tree-canvas {
+    max-height: 74vh;
+  }
+}
+
+@media (max-width: 639px) {
+  .polaroid-board {
+    grid-template-columns: minmax(0, 350px);
+    justify-content: center;
+    gap: 34px;
+  }
+
+  .polaroid-scene {
+    transform: rotate(calc(var(--tilt, 0deg) * 0.55));
+  }
+
+  .letter-card {
+    padding: 36px 24px 32px;
+  }
+
+  .letter-ps {
+    margin: 22px 0 0;
+  }
+
+  .wax-seal {
+    position: static;
+    margin: 16px auto 0;
+    width: 54px;
+  }
+
+  .lightbox-dialog {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .lightbox-media { max-height: 48dvh; }
+  .lightbox-media img { max-height: 46dvh; }
+  .lightbox-info { padding: 20px 56px 24px; }
+  .lightbox-prev,
+  .lightbox-next { top: 24dvh; }
+
+  .finale-page { padding: 14px 14px 28px; }
+  #ascii-tree-canvas {
+    max-height: 74vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-curtain,
+  .gift-box,
+  .gift-glow,
+  .bulb {
+    animation: none;
+  }
+
+  .polaroid-card,
+  .gift-intro,
+  .main-content,
+  .finale-page,
+  .finale-line,
+  .finale-signoff {
+    transition: none;
+  }
+}

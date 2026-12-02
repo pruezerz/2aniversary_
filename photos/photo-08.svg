@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="รูปตัวอย่างที่ 8 กองกล่องของขวัญวันเกิด">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1F36"/>
+      <stop offset="100%" stop-color="#193452"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg8)"/>
+  <ellipse cx="300" cy="472" rx="220" ry="38" fill="#E6F4FA"/>
+  <!-- Left Gift (Teal) -->
+  <rect x="118" y="318" width="142" height="142" rx="12" fill="#0F766E"/>
+  <rect x="176" y="318" width="26" height="142" fill="#FDE047"/>
+  <rect x="118" y="376" width="142" height="24" fill="#FDE047"/>
+  <rect x="110" y="302" width="158" height="28" rx="8" fill="#14B8A6"/>
+  <!-- Right Gift (Violet) -->
+  <rect x="340" y="328" width="142" height="132" rx="12" fill="#7C3AED"/>
+  <rect x="398" y="328" width="26" height="132" fill="#FCE7F3"/>
+  <rect x="340" y="382" width="142" height="24" fill="#FCE7F3"/>
+  <rect x="332" y="312" width="158" height="28" rx="8" fill="#8B5CF6"/>
+  <!-- Center Main Gift (Berry Red) -->
+  <rect x="210" y="255" width="180" height="215" rx="14" fill="#E11D48"/>
+  <rect x="284" y="255" width="32" height="215" fill="#FDE047"/>
+  <rect x="210" y="346" width="180" height="30" fill="#FDE047"/>
+  <rect x="200" y="232" width="200" height="34" rx="10" fill="#FB7185"/>
+  <rect x="284" y="232" width="32" height="34" fill="#FDE047"/>
+  <!-- Bow on center gift -->
+  <ellipse cx="272" cy="216" rx="28" ry="18" transform="rotate(-20 272 216)" fill="#FDE047"/>
+  <ellipse cx="328" cy="216" rx="28" ry="18" transform="rotate(20 328 216)" fill="#FDE047"/>
+  <circle cx="300" cy="222" r="14" fill="#F59E0B"/>
+  <!-- Sparkles -->
+  <g fill="#FDE047">
+    <circle cx="155" cy="145" r="4"/><circle cx="445" cy="155" r="4.5"/><circle cx="300" cy="115" r="5"/>
+    <circle cx="220" cy="165" r="3"/><circle cx="390" cy="130" r="3"/>
+  </g>
+  <g transform="translate(22 22)">
+    <rect width="74" height="30" rx="15" fill="#FFFDF8" fill-opacity="0.9"/>
+    <text x="37" y="20" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#242236">รูปที่ 8</text>
+  </g>
+</svg>
